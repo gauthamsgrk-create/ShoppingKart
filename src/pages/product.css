@@ -1,0 +1,264 @@
+/* Product Page Styles - Matching Home Page Elegance */
+:root {
+  /* Clean White/Cream Base */
+  --pure-white: #FFFFFF;
+  --cream: #FDFBF7;
+  --off-white: #FAF9F6;
+  --light-cream: #F5F3EF;
+  
+  /* Elegant Accents */
+  --navy: #1A365D;
+  --gold: #C9A962;
+  --champagne: #D4B896;
+  --soft-gray: #E8E4DE;
+  --warm-gray: #8B8680;
+  --charcoal: #2C2C2C;
+  
+  /* Supporting Colors */
+  --light-gold: #E8D5B7;
+  --medium-gray: #6B6560;
+}
+
+.products-page {
+  min-height: 100vh;
+  background: var(--pure-white);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  padding-top: 80px;
+  padding-bottom: 60px;
+}
+
+.products-header {
+  background: var(--cream);
+  padding: 80px 0 60px;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--soft-gray);
+}
+
+.products-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, var(--off-white) 0%, var(--light-cream) 100%);
+  opacity: 0.5;
+}
+
+.header-content {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  padding: 0 20px;
+}
+
+.header-ornament {
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: 25px;
+  opacity: 0.8;
+  letter-spacing: 3px;
+}
+
+.products-title {
+  font-size: 3rem;
+  font-weight: 400;
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+  color: var(--charcoal);
+  font-family: 'Georgia', 'Times New Roman', serif;
+  animation: fadeIn 1s ease-out;
+}
+
+.products-subtitle {
+  font-size: 1.1rem;
+  font-weight: 300;
+  color: var(--warm-gray);
+  margin-bottom: 30px;
+  font-family: 'Helvetica Neue', 'Arial', sans-serif;
+  letter-spacing: 0.5px;
+  font-style: italic;
+}
+
+.header-decoration {
+  width: 80px;
+  height: 2px;
+  background: var(--gold);
+  margin: 0 auto;
+  animation: expandWidth 1s ease 0.3s backwards;
+}
+
+.products-container {
+  position: relative;
+  z-index: 2;
+  padding: 60px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 40px;
+}
+
+/* Loading State */
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120px 0;
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 3px solid var(--light-gold);
+  border-top: 3px solid var(--gold);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 25px;
+}
+
+.loading-text {
+  color: var(--navy);
+  font-size: 1.1rem;
+  font-weight: 400;
+  font-family: 'Helvetica Neue', 'Arial', sans-serif;
+  letter-spacing: 1px;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Animations */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes expandWidth {
+  from {
+    width: 0;
+  }
+  to {
+    width: 80px;
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .products-page {
+    padding-top: 70px;
+  }
+  
+  .products-title {
+    font-size: 2.5rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+  }
+}
+
+@media (max-width: 768px) {
+  .products-page {
+    padding-top: 60px;
+  }
+  
+  .products-header {
+    padding: 60px 0 40px;
+  }
+  
+  .products-title {
+    font-size: 2rem;
+  }
+  
+  .products-subtitle {
+    font-size: 1rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 25px;
+  }
+}
+
+@media (max-width: 576px) {
+  .products-page {
+    padding-top: 50px;
+  }
+  
+  .products-title {
+    font-size: 1.6rem;
+  }
+  
+  .header-ornament {
+    font-size: 1.2rem;
+  }
+  
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  
+  .products-container {
+    padding: 40px 15px;
+  }
+}
+
+/* ==================== DARK MODE ==================== */
+.dark .products-page {
+  background: #1a1a2e;
+}
+
+.dark .products-header {
+  background: #16213e;
+  border-bottom: 1px solid #2a3a5c;
+}
+
+.dark .products-header::before {
+  background: linear-gradient(135deg, #1f2948 0%, #1e3a5f 100%);
+}
+
+.dark .header-ornament {
+  color: #f4d03f;
+}
+
+.dark .products-title {
+  color: #f0f0f0;
+}
+
+.dark .products-subtitle {
+  color: #a0a0a0;
+}
+
+.dark .header-decoration {
+  background: #f4d03f;
+}
+
+.dark .loading-spinner {
+  border-color: #2a3a5c;
+  border-top-color: #f4d03f;
+}
+
+.dark .loading-text {
+  color: #e8d5b7;
+}

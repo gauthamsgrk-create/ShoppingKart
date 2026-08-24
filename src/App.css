@@ -1,0 +1,41 @@
+/* Dark Mode Implementation - Elegant Theme Support */
+:root {
+  /* Light Mode Colors */
+  --pure-white: #FFFFFF;
+  --cream: #FDFBF7;
+  --off-white: #FAF9F6;
+  --light-cream: #F5F3EF;
+  --navy: #1A365D;
+  --gold: #C9A962;
+  --champagne: #D4B896;
+  --soft-gray: #E8E4DE;
+  --warm-gray: #8B8680;
+  --charcoal: #2C2C2C;
+  --light-gold: #E8D5B7;
+  --medium-gray: #6B6560;
+}
+
+.light {
+  background-color: var(--pure-white);
+  color: var(--charcoal);
+}
+
+.dark {
+  background-color: #1a1a2e;
+  color: #f0f0f0;
+}
+
+.dark {
+  --pure-white: #1a1a2e;
+  --cream: #16213e;
+  --off-white: #1f2948;
+  --light-cream: #1e3a5f;
+  --navy: #e8d5b7;
+  --gold: #c9a962;
+  --champagne: #f4d03f;
+  --soft-gray: #2a3a5c;
+  --warm-gray: #a0a0a0;
+  --charcoal: #f0f0f0;
+  --light-gold: #f4d03f;
+  --medium-gray: #b0b0b0;
+}
